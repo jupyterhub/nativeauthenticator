@@ -191,7 +191,11 @@ def get_system_encoding():
     #10335 and #5846.
     """
     try:
-        encoding = locale.getdefaultlocale()[1] or "ascii"
+        encoding = (
+            locale.getencoding()
+            if hasattr(locale, "getencoding")
+            else locale.getpreferredencoding(False)
+        ) or "ascii"
         codecs.lookup(encoding)
     except Exception:
         encoding = "ascii"
