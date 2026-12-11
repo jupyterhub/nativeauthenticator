@@ -3,7 +3,7 @@
 {% block nav_bar_left_items %}
     {{ super() }}
     <li class="nav-item"><a class="nav-link" href="{{base_url}}change-password">Change Password</a></li>
-    {% if user.admin %}
+    {% if (parsed_scopes is defined and "admin:users" in parsed_scopes) or user.admin %}
         <li class="nav-item"><a class="nav-link" href="{{base_url}}authorize">Authorize Users</a></li>
     {% endif %}
 {% endblock %}
